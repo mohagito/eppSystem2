@@ -3186,10 +3186,9 @@ export default function App() {
 
               <div className="flex justify-center items-center relative">
                 <img 
-                  src="https://www.eppnatur.es/media/yootheme/cache/1c/logo_eppnatur_3-1ce587ca.webp" 
+                  src="/assets/aistudio/EPP_NATUR_LOGO_ef7b83ec.webp" 
                   alt="EPP Logo"
-                  className="h-16 md:h-20 w-auto object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.1)] transition-transform duration-300 hover:scale-105"
-                  referrerPolicy="no-referrer"
+                  className="h-16 md:h-20 w-auto object-contain bg-white/95 px-4 py-2.5 rounded-2xl shadow-lg transition-transform duration-300 hover:scale-105"
                 />
               </div>
 
@@ -3370,10 +3369,9 @@ export default function App() {
                 {/* Logo lock - Brand webp logo */}
                 <div className="flex justify-center px-2">
                   <img 
-                    src="https://www.eppnatur.es/media/yootheme/cache/1c/logo_eppnatur_3-1ce587ca.webp" 
+                    src="/assets/aistudio/EPP_NATUR_LOGO_ef7b83ec.webp" 
                     alt="EPP Logo"
-                    className="h-14 md:h-16 w-auto object-contain animate-fadeIn drop-shadow-md transition-transform duration-300 hover:scale-105"
-                    referrerPolicy="no-referrer"
+                    className="h-14 md:h-16 w-auto max-w-full object-contain animate-fadeIn drop-shadow-md transition-transform duration-300 hover:scale-105"
                   />
                 </div>
 
@@ -3452,10 +3450,9 @@ export default function App() {
             <header className="md:hidden bg-slate-900 border-b border-slate-800 px-3 py-3 shrink-0 flex items-center justify-between" id="mobile-header">
               <div className="flex items-center gap-2">
                 <img 
-                  src="https://www.eppnatur.es/media/yootheme/cache/1c/logo_eppnatur_3-1ce587ca.webp" 
+                  src="/assets/aistudio/EPP_NATUR_LOGO_ef7b83ec.webp" 
                   alt="EPP Logo"
-                  className="h-7 w-auto object-contain"
-                  referrerPolicy="no-referrer"
+                  className="h-8 w-auto object-contain bg-white/95 px-2 py-1 rounded-lg shadow-xs"
                 />
                 <FactoryClock variant="mobile" />
               </div>
@@ -3577,10 +3574,9 @@ export default function App() {
                       <div className="flex items-center justify-between border-b border-slate-800 pb-4">
                         <div className="flex items-center gap-2.5">
                           <img 
-                            src="https://www.eppnatur.es/media/yootheme/cache/1c/logo_eppnatur_3-1ce587ca.webp" 
+                            src="/assets/aistudio/EPP_NATUR_LOGO_ef7b83ec.webp" 
                             alt="EPP Logo"
-                            className="h-10 w-auto object-contain"
-                            referrerPolicy="no-referrer"
+                            className="h-10 w-auto object-contain bg-white/95 px-2.5 py-1 rounded-lg shadow-xs"
                           />
                           <div>
                             <span className="font-display font-black text-xs tracking-wider text-slate-200 block">EPP SYSTEM</span>

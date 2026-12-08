@@ -972,10 +972,9 @@ export function calculateRollProductionMetrics(
     if (isCrafterRoll && (recExp === 2600 || recExp === 1800 || !recExp || recExp < 5000)) {
       recExp = 8675;
     }
-    const isIndiaRoll = material === 'Delcotex India';
-    const nokF = isIndiaRoll ? (roll.nokFormats ?? rec.nokFormats ?? 0) : 0;
+    const nokF = Number(roll.nokFormats ?? rec.nokFormats ?? 0);
     const nokEquiv = nokF * 15;
-    const adjustedExp = isIndiaRoll && nokF > 0 ? Math.max(0, recExp - nokEquiv) : recExp;
+    const adjustedExp = rec.adjustedExpectedPieces ?? (nokF > 0 ? Math.max(0, recExp - nokEquiv) : recExp);
 
     const recEff = rec.materialEfficiency !== undefined
       ? rec.materialEfficiency

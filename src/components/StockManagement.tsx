@@ -572,12 +572,20 @@ export default function StockManagement({
       if (e.rollBarcode && e.quantity > 0) {
         const list = map[e.modelId];
         if (list) {
-          const found = list.find((item) => item.rollBarcode === e.rollBarcode);
-          if (found) {
-            found.quantity += e.quantity;
-          } else {
-            list.push({ rollBarcode: e.rollBarcode, quantity: e.quantity });
-          }
+          const parts = e.rollBarcode.includes('/')
+            ? e.rollBarcode.split('/').map((s) => s.trim()).filter(Boolean)
+            : [e.rollBarcode];
+          parts.forEach((part) => {
+            const match = part.match(/^([^\s(]+)\s*(?:\(\+?(\d+)\s*(?:pcs)?\))?/i);
+            const cleanCode = match ? match[1].trim() : part;
+            const partQty = match && match[2] ? parseInt(match[2], 10) : Math.round(e.quantity / parts.length);
+            const found = list.find((item) => item.rollBarcode === cleanCode);
+            if (found) {
+              found.quantity += partQty;
+            } else {
+              list.push({ rollBarcode: cleanCode, quantity: partQty });
+            }
+          });
         }
       }
     });
@@ -1344,7 +1352,7 @@ export default function StockManagement({
               <div>
                 <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
                   <FileSpreadsheet className="text-emerald-600" size={18} />
-                  Stock Ledger Ledger
+                  Stock Ledger
                 </h3>
               </div>
 
@@ -1531,12 +1539,24 @@ export default function StockManagement({
                                     </span>
                                   )}
                                   {e.rollBarcode && (
-                                    <span 
-                                      className="text-[9px] font-mono font-black uppercase bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-md px-2 py-0.5 tracking-normal" 
-                                      title={`Manufactured from physical roll: ${e.rollBarcode}`}
-                                    >
-                                      Roll: {e.rollBarcode}
-                                    </span>
+                                    e.rollBarcode.includes('/') ? (
+                                      e.rollBarcode.split('/').map((rb, rbIdx) => (
+                                        <span
+                                          key={`${e.id}-rb-${rbIdx}`}
+                                          className="text-[9px] font-mono font-black uppercase bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-md px-2 py-0.5 tracking-normal"
+                                          title={`Allocated to physical roll: ${rb.trim()}`}
+                                        >
+                                          Roll: {rb.trim()}
+                                        </span>
+                                      ))
+                                    ) : (
+                                      <span 
+                                        className="text-[9px] font-mono font-black uppercase bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-md px-2 py-0.5 tracking-normal" 
+                                        title={`Manufactured from physical roll: ${e.rollBarcode}`}
+                                      >
+                                        Roll: {e.rollBarcode}
+                                      </span>
+                                    )
                                   )}
                                   {e.edited && (
                                     <button
@@ -1642,7 +1662,7 @@ export default function StockManagement({
                                       </div>
                                       <div>
                                         <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">Corrected Quantity</p>
-                                        <p className="font-mono font-bold text-emerald-600 bg-emerald-50/50 border border-emerald-100 rounded-md px-2 py-1 inline-block">{e.quantity} pcs</p>
+                                        <p className="font-mono font-bold text-emerald-600 bg-emerald-50/50 border border-emerald-100 rounded-md px-2 py-1 inline-block">{e.correctedQuantity !== undefined ? e.correctedQuantity : e.quantity} pcs</p>
                                       </div>
                                       <div>
                                         <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">Edited By</p>
