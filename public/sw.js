@@ -1,10 +1,11 @@
 // EPP MES PWA Service Worker for Offline Execution and Deep-Background Notifications
-const CACHE_NAME = 'epp-mes-cache-v3';
+const CACHE_NAME = 'epp-mes-cache-v4';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
   '/manifest.json',
+  '/epp-logo.webp',
   '/logo-192.webp',
   '/logo-512.webp',
   '/logo-maskable.webp',

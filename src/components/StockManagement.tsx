@@ -16,6 +16,7 @@ import {
   WeeklyProductionPlanEntry
 } from '../types';
 import { AIRBAG_MODELS, MOCK_PROFILES, PACKAGING_SIZES } from '../data';
+import { EPP_NATUR_LOGO_DATA_URI } from '../utils/eppLogoBase64';
 import {
   PlusCircle,
   Database,
@@ -866,7 +867,7 @@ export default function StockManagement({
           <!-- Company Header Block with Logo -->
           <tr>
             <td colspan="2" rowspan="3" style="vertical-align: middle; text-align: center; background-color: #f8fafc; padding: 12px; border: 1px solid #cbd5e1;">
-              <img src="https://www.eppnatur.es/media/yootheme/cache/1c/logo_eppnatur_3-1ce587ca.webp" alt="EPP Logo" width="120" style="display:block; margin: 0 auto; max-height:48px;" />
+              <img src="${EPP_NATUR_LOGO_DATA_URI}" alt="EPP Logo" width="120" style="display:block; margin: 0 auto; max-height:48px;" />
             </td>
             <td colspan="6" class="company-title" style="padding-left:15px; border-bottom: none; border-left: none; font-size: 18px; font-weight: bold; color: #1e293b;">
               EPP NATUR AUTOMOTIVE S.L.

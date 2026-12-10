@@ -103,6 +103,7 @@ import EfficiencyAnalytics from './components/EfficiencyAnalytics';
 import RollsReportModule from './components/RollsReportModule';
 import SecurityVaultModal from './components/SecurityVaultModal';
 import { recordVaultSnapshot, restoreBaselineReserveRolls, getBaselineFactoryRolls, ROLL_2600056310_CLOSED } from './utils/dataProtection';
+import { EPP_NATUR_LOGO_WEBP_DATA_URI } from './utils/eppLogoBase64';
 import { db, handleFirestoreError, OperationType, isQuotaExceededError, cleanFirestoreData } from './firebase';
 import { collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot, writeBatch, getDoc, getDocs, serverTimestamp, deleteField } from 'firebase/firestore';
 import NotificationCenter, { playNotificationSound } from './components/NotificationCenter';
@@ -3186,9 +3187,9 @@ export default function App() {
 
               <div className="flex justify-center items-center relative">
                 <img 
-                  src="/assets/aistudio/EPP_NATUR_LOGO_ef7b83ec.webp" 
+                  src={EPP_NATUR_LOGO_WEBP_DATA_URI}
                   alt="EPP Logo"
-                  className="h-16 md:h-20 w-auto object-contain bg-white/95 px-4 py-2.5 rounded-2xl shadow-lg transition-transform duration-300 hover:scale-105"
+                  className="h-16 md:h-20 w-auto object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.1)] transition-transform duration-300 hover:scale-105"
                 />
               </div>
 
@@ -3369,7 +3370,7 @@ export default function App() {
                 {/* Logo lock - Brand webp logo */}
                 <div className="flex justify-center px-2">
                   <img 
-                    src="/assets/aistudio/EPP_NATUR_LOGO_ef7b83ec.webp" 
+                    src={EPP_NATUR_LOGO_WEBP_DATA_URI}
                     alt="EPP Logo"
                     className="h-14 md:h-16 w-auto max-w-full object-contain animate-fadeIn drop-shadow-md transition-transform duration-300 hover:scale-105"
                   />
@@ -3450,9 +3451,9 @@ export default function App() {
             <header className="md:hidden bg-slate-900 border-b border-slate-800 px-3 py-3 shrink-0 flex items-center justify-between" id="mobile-header">
               <div className="flex items-center gap-2">
                 <img 
-                  src="/assets/aistudio/EPP_NATUR_LOGO_ef7b83ec.webp" 
+                  src={EPP_NATUR_LOGO_WEBP_DATA_URI}
                   alt="EPP Logo"
-                  className="h-8 w-auto object-contain bg-white/95 px-2 py-1 rounded-lg shadow-xs"
+                  className="h-8 w-auto object-contain"
                 />
                 <FactoryClock variant="mobile" />
               </div>
@@ -3574,9 +3575,9 @@ export default function App() {
                       <div className="flex items-center justify-between border-b border-slate-800 pb-4">
                         <div className="flex items-center gap-2.5">
                           <img 
-                            src="/assets/aistudio/EPP_NATUR_LOGO_ef7b83ec.webp" 
+                            src={EPP_NATUR_LOGO_WEBP_DATA_URI}
                             alt="EPP Logo"
-                            className="h-10 w-auto object-contain bg-white/95 px-2.5 py-1 rounded-lg shadow-xs"
+                            className="h-10 w-auto object-contain"
                           />
                           <div>
                             <span className="font-display font-black text-xs tracking-wider text-slate-200 block">EPP SYSTEM</span>
